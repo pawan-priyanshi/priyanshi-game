@@ -1,0 +1,328 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600&display=swap" rel="stylesheet">
+<title>The Little White Monkey</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:#1d0714;color:#fbe4da;font-family:Georgia,'Times New Roman',serif}
+canvas{position:fixed;inset:0;width:100%;height:100%;touch-action:none}
+.screen{position:fixed;inset:0;display:none;overflow-y:auto;padding:max(20px,env(safe-area-inset-top)) 18px 30px;text-align:center}
+.screen.on{display:flex}
+.box{margin:auto;max-width:540px;width:100%}
+h1{font-size:clamp(28px,7vw,46px);color:#f2c1ae;line-height:1.15;text-shadow:0 0 24px #b3123f}
+h2{font-size:clamp(22px,5.5vw,30px);color:#f2c1ae;margin-bottom:12px}
+p{font-size:17px;line-height:1.65;margin:12px 0}
+.card{background:#3a0b22ee;border:1px solid #c98b7a;border-radius:18px;padding:24px 20px}
+button{font:17px Georgia,serif;color:#fff;background:#b3123f;border:1px solid #f2c1ae;border-radius:40px;padding:13px 26px;margin:8px 5px;cursor:pointer}
+button:focus-visible{outline:3px solid #ffd9a0}
+#start .box{margin-bottom:4vh}
+#start{background:linear-gradient(transparent 55%,#1d0714cc)}
+#end,#final{background:#12040ee6}#oops{background:#12040eaa}
+#cap{position:fixed;top:max(10px,env(safe-area-inset-top));left:50%;transform:translateX(-50%);width:min(620px,94vw);text-align:center;font-size:clamp(15px,3.8vw,21px);line-height:1.45;pointer-events:none}
+#cap div{background:#2a0819dd;border:1px solid #e8b64c;border-radius:16px;padding:10px 16px;animation:in 1s both}
+#cap b{display:block;color:#f2c1ae;font-size:1.15em}
+#heart{position:relative;width:min(340px,90vw);margin:14px auto;animation:beat 1.6s infinite}
+#heart svg{width:100%;filter:drop-shadow(0 0 22px #ff2e5f)}
+#heart b{position:absolute;inset:22% 8% 30%;display:flex;align-items:center;justify-content:center;font-size:clamp(22px,6.5vw,29px);color:#fff}
+#letter{text-align:left}
+#letter h2{margin:30px 0 12px;font-size:21px;text-align:center}#letter h2:first-child{margin-top:0}
+#music{position:fixed;right:10px;bottom:max(10px,env(safe-area-inset-bottom));z-index:5;font-size:14px;padding:8px 14px;background:#3a0b22}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+@keyframes beat{15%{transform:scale(1.05)}30%{transform:scale(1)}}
+.photo{position:relative;width:min(340px,100%);margin:44px auto;padding:14px 14px 10px;background:linear-gradient(145deg,#6d0f2c,#3d0616);border:8px solid #7a1232;outline:2px solid #e8b64c;outline-offset:-5px;box-shadow:0 0 34px #ff2e5f88;transform:rotate(-1.5deg);text-align:center}
+.photo img,#noPhoto{display:block;width:100%;aspect-ratio:4/5;object-fit:cover;border:2px solid #e8b64c}
+#noPhoto{display:none;align-items:center;justify-content:center;padding:20px;background:#2a0819;color:#f2c1ae}
+.photo .cap{font:600 23px/1.25 Caveat,'Segoe Script',cursive;margin:12px 0 2px;color:#ffe3d6}
+.photo span{position:absolute;font-size:30px;text-shadow:0 0 16px #ff2e5f}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div class="screen on" id="start"><div class="box">
+<h1>THE LITTLE WHITE MONKEY 🍪</h1>
+<p>A tiny adventure made with a whole lot of love.</p>
+<button id="go">START OUR ADVENTURE ❤️</button>
+<p>Tap, click, Space or ↑ to jump. Press twice to double jump.</p>
+</div></div>
+
+<div class="screen" id="story"><div class="box card">
+<h2 id="st"></h2><p id="sx"></p><button id="cont">Keep running ❤️</button>
+</div></div>
+
+<div class="screen" id="oops"><div class="box card">
+<h2>OOPS! YOU CRASHED!</h2><p id="rs"></p><button id="replay">ONE MORE TRY, MAKDU ❤️</button>
+</div></div>
+<div id="cap" aria-live="polite"></div>
+<div class="screen" id="end"><div class="box">
+<div class="card" id="letter">
+<h2>GAME OVER... BUT PLEASE DON'T GO JUST YET, MY LITTLE MAKDU.</h2>
+<p>First of all, thank you for playing this silly little game, collecting cookies, crossing obstacles and, most importantly, thank you for restarting whenever my little white monkey needed another chance. Hehe. ❤️</p>
+<p>But there is something I wanted to tell you beyond all these cookies and obstacles.</p>
+<p><b>Thank you for choosing to stay in my life.</b></p>
+<p>Priyanshi, sometimes I genuinely struggle to understand how one person can become so important to another. You have done so much for me, cared for me in ways I wasn't even expecting and supported me when I needed someone.</p>
+<p>You have made me feel valued in ways that money could never measure. You have listened to me, understood me, looked after me and made me feel that I matter.</p>
+<p>And I want you to know that I notice every bit of it.</p>
+<h2>18 DECEMBER — THE DAY I SAW LOVE IN YOUR EYES ❤️</h2>
+<p>I don't think I will ever forget this day.</p>
+<p>I finally saw love in your eyes.</p>
+<p>The moment I asked for a break and you started crying, I don't know how to explain what happened inside me. You looked so adorable, and seeing those tears made me realise just how much this relationship meant to you too.</p>
+<p>That day was memorable for me because, for once, I wasn't just wondering whether I was loved. I could see it. I could feel it.</p>
+<p>And OMG, I was so happy.</p>
+<p>I finally felt like I had found the love of my life. The person I wanted to share my happiness, my failures, my silly stories and my future with.</p>
+<p>I used to have this constant <i>mujhe laga wali bimari</i> — always wondering whether something was wrong, whether I was being valued, whether I was going to lose someone.</p>
+<p>But that day gave me a feeling I cannot properly describe.</p>
+<p>I felt wanted.</p>
+<p>I felt important.</p>
+<p>I felt loved.</p>
+<p>And I want to spend my time becoming someone who makes you feel all these things too.</p>
+<h2>I WANT TO BECOME BETTER FOR US</h2>
+<p>I know I haven't always been perfect.</p>
+<p>The Bhavya and Maanav incidents keep coming between us, and I am genuinely sorry for the times they have affected our relationship.</p>
+<p>Bhavya hurt me deeply. Some experiences leave marks that take time to heal, and I am still trying to recover from them. I don't want that old pain to keep entering our present.</p>
+<p>And Maanav is Maanav. I need to stop connecting him to my past and maintain the boundaries that help me move forward.</p>
+<p>I will work on myself. I want to become emotionally stronger, communicate better and handle my insecurities without making them your burden.</p>
+<p>I want us to work out together, grow together, motivate each other and become healthier and happier versions of ourselves.</p>
+<p>I will never tell you that you deserve someone better while using that as an excuse not to improve myself.</p>
+<p><b>I want to become the better person you deserve.</b></p>
+<p>I don't want to hold you through fear or make you feel trapped. I want to love you in a way that makes you feel safe, respected and happy to stay.</p>
+<p>I am not giving up on us.</p>
+<h2>24 DECEMBER — THE DAY I DIDN'T WANT TO SAY GOODBYE</h2>
+<p>And then came 24 December.</p>
+<p>Dropping you that day was so emotional.</p>
+<p>I miss you. I miss you so badly, Priyanshi.</p>
+<p>I don't think you understand how difficult it was for me to watch you go. I cried so much afterwards. I kept wishing that the day didn't have to end and that I could somehow have a little more time with you.</p>
+<p>I don't want anything extravagant.</p>
+<p>I don't want one night, I don't want some grand plan, I don't want anything complicated.</p>
+<p>I just want YOU.</p>
+<p>Your presence. Your conversations. Your silly expressions. Your laughter. Your random stories. Your company.</p>
+<p>Even if we don't touch, even if we don't do anything special, even if we simply sit together quietly, that is enough for me.</p>
+<p>I just want you beside me.</p>
+<p>I feel the happiest and most comfortable when I am with you. And when you leave, I realise how much I have started associating my happiness with those little moments together.</p>
+<p>I miss you, my Priyanshi.</p>
+<p>I wish I could have kept you around a little longer that day.</p>
+<h2>AND FINALLY, MY LITTLE MAKDU...</h2>
+<p>Thank you for supporting me.</p>
+<p>Thank you for caring about my health, my emotions, my studies, my happiness and all the little things that make me who I am.</p>
+<p>Thank you for loving me even when I struggle to express myself.</p>
+<p>Thank you for listening to the same stories repeatedly.</p>
+<p>Thank you for making me laugh.</p>
+<p>Thank you for the gifts, the surprises, the dates, the food, the coffee, the cake and all those memories.</p>
+<p>Thank you for making me feel valued for who I am, not for what I have.</p>
+<p>I know I still have things to improve. I know we will have disagreements, misunderstandings and difficult days. But I want to face those days with you, not run away from them.</p>
+<p>I want more birthdays, more coffee dates, more shopping trips, more silly arguments, more cookies, more adventures and more ordinary days that somehow become unforgettable.</p>
+<p>I want to build a life where we both feel loved, respected and understood.</p>
+<p>And someday, when we look back at this silly little monkey game, I hope we laugh at how it all started.</p>
+<p><b>You helped my little monkey restart again and again. And I hope I keep choosing to restart, rebuild and become better whenever life gets difficult for us.</b></p>
+<p>I love you, Priyanshi.</p>
+<p>Not just for what you do for me.</p>
+<p>Not just for the gifts or the surprises.</p>
+<p>I love you for being YOU.</p>
+<p>My favourite person. My little Makdu. My Billi. My home in a person.</p>
+<p><b>Please remember that you are loved, you are valued and you matter to me more than I can ever fit into a letter.</b></p>
+<p>And if this little monkey could make one final request, it would be this:</p>
+<p>Let's keep making memories. Let's keep growing. Let's keep choosing kindness and understanding.</p>
+<p>I don't know everything the future holds, but I know I would love to discover it with you.</p>
+<p>Forever your Hawa. ❤️</p>
+<h2>ONE LAST THING, MY PRIYANSHI...</h2>
+<p>There is something I want you to understand.</p>
+<p>When I keep saying, "Please don't go" or "Don't leave me", it comes from a fear I carry inside me. I have experienced people I loved leaving, and somewhere that fear stayed with me. Sometimes I become scared of losing you even when there is no reason to be scared.</p>
+<p>I don't want to lose you, Priyanshi. Not because I want to hold you back, but because I have found someone whose presence means so much to me. I want to learn to handle that fear, trust us and make sure it never becomes a burden on you.</p>
+<p>I love you so, so much.</p>
+<p>And now, I want to make one promise.</p>
+<figure class="photo">
+<span style="top:-28px;left:-12px">❤️</span><span style="top:-22px;right:-8px">💕</span><span style="bottom:-20px;right:-12px">❤️</span>
+<img id="photo" alt="Our memory">
+<div id="noPhoto">Our photo goes here ❤️<br>(photos/letter.jpg)</div>
+<figcaption class="cap">One of my favourite people, one of my favourite memories. ❤️</figcaption>
+</figure>
+<h2>MY OATH ❤️</h2>
+<p>I, Pawan Manghnani, in my full senses, with a completely conscious heart, take this oath:</p>
+<p>I love Priyanshi Joshi.</p>
+<p>I want to stay in her life, not just for today or tomorrow, but for all the years that are yet to come.</p>
+<p>I want her in the rest of my life. I want to grow with her, support her, laugh with her, learn with her and build beautiful memories together.</p>
+<p>I promise to keep working on myself, to love her with honesty, respect her individuality, understand her feelings and never stop making an effort.</p>
+<p>I cannot promise that every day will be perfect, but I can promise that I want to keep choosing love, patience and understanding.</p>
+<p>Priyanshi, I want you in my present, in my future and in all the little ordinary days in between.</p>
+<p>I love you so much, my little Makdu.</p>
+<p>And this is not just a game-over message.</p>
+<p>This is Hawa telling his favourite girl that he hopes to spend a lifetime loving her. ❤️</p>
+</div>
+<h1>GAME OVER. LOVE FOREVER.</h1><button id="close">Continue ❤️</button>
+</div></div>
+<div class="screen" id="final"><div class="box">
+<div id="heart"><svg viewBox="0 0 100 90"><path fill="#b3123f" stroke="#f2c1ae" d="M50 87C20 66 3 48 3 28C3 13 14 3 27 3C38 3 46 10 50 18C54 10 62 3 73 3C86 3 97 13 97 28C97 48 80 66 50 87Z"/></svg><b>I LOVE YOU, PRIYANSHI. ❤️</b></div>
+<h1>GAME COMPLETED ❤️</h1>
+<p>THE ADVENTURE ENDS HERE. MY LOVE FOR YOU DOESN'T.</p>
+<p>Thank you for being my favourite adventure, Priyanshi.</p>
+<p>— Your Hawa ❤️</p>
+<button id="read">READ MY LETTER ❤️</button><button id="again">PLAY OUR ADVENTURE AGAIN 🍪</button>
+</div></div>
+
+<button id="music">Music: on</button>
+
+<script>
+// Edit your photo here
+const CONFIG={letterPhoto:"photos/letter.jpg"};
+const $=id=>document.getElementById(id),cv=$('c'),x=cv.getContext('2d'),R=Math.random;
+const song=new Audio('song.mp3');song.loop=true;let muted=false;
+$('photo').onerror=()=>{$('photo').style.display='none';$('noPhoto').style.display='flex'};
+$('photo').src=CONFIG.letterPhoto;
+let checkpoint=0; // cookies held when the current stage began
+const GOAL=5000,START=[0,833,1667,2500,3333,4167,GOAL]; // score where each stage begins
+const fmt=n=>Math.floor(n).toLocaleString('en-US');
+// sky top, sky bottom, hill, ground, scene, obstacles, collectibles
+const S=[
+['A Little Beginning','Every beautiful story begins somewhere. And ours became something I never expected to be so special.','#220a2e','#7a1b3d','#3d0c28','#2a0819','garden',['bush','rock','box'],['cookie'],'You became my favourite surprise.'],
+['Gurupurab, 24 November','Remember 24 November? When we went together, bowed our heads together and shared langar? One of those moments I will always keep close to my heart.','#2b0b25','#a8562c','#5a1f22','#32101a','temple',['rock','bush'],['cookie'],'Heads bowed, side by side. I still remember.'],
+['My Birthday, 26 November','Your first birthday wish, your last wish at 11:59 PM, and all the little things you did to make my day special.','#1c0830','#6d1747','#3b0d36','#240822','party',['gift','box','crumbs'],['cookie','gift'],'First wish and last wish, both yours.'],
+['Pacific Mall, 28 November','Shopping, clothes, Mexican food, chocolate ice cream, that beautiful black-dial watch and our funny cab ride. Date 4.0 was so special.','#150a2b','#832042','#321030','#1f0a1e','street',['box','crumbs','gift'],['cookie','icecream','bag','watch'],'That funny cab ride. Still smiling.'],
+['Coffee & Cake','Sometimes my favourite memories are the simplest ones. Dal roti, coffee, cake and just spending time with you.','#2a0b16','#76252e','#461219','#2b0b10','cafe',['box','crumbs','rock'],['cookie','coffee','cake'],'Simple food, my favourite company.'],
+['Our Little World','Thank you for listening to my endless stories, caring for me, making me smile and becoming such an important part of my life.','#0f0626','#64205c','#2c0c3e','#1a0728','dream',['bush','rock','gift','crumbs'],['cookie','note'],'You are a big part of my little world.']];
+const ICON={icecream:'🍨',bag:'🛍️',watch:'⌚',gift:'🎁',coffee:'☕',cake:'🍰',note:'💌'};
+
+let W,H,G,k,state='start',T=0,score=0,cookies=0,best=0,stage=0,m,obs,items,parts,gap,gapI,msg='',msgT=0,revealed,cardAt=0,endAt=0,timers=[];
+function size(){const d=devicePixelRatio||1;k=Math.min(innerWidth/600,innerHeight/420);W=innerWidth/k;H=innerHeight/k;G=H-Math.max(70,H*.2);cv.width=innerWidth*d;cv.height=innerHeight*d;x.setTransform(k*d,0,0,k*d,0,0)}
+addEventListener('resize',size);size();
+parts=Array.from({length:45},()=>({x:R(),y:R(),s:2+R()*4,v:.02+R()*.05,t:R()*3|0}));
+
+function reset(){$('cap').innerHTML='';score=cookies=stage=0;obs=[];items=[];m={y:0,v:0,j:0,land:0};gap=500;gapI=200;revealed=false;msgT=0;timers.forEach(clearTimeout);timers=[]}
+function show(id){document.querySelectorAll('.screen').forEach(e=>e.classList.toggle('on',e.id===id))}
+function card(){checkpoint=cookies;state='story';obs=[];items=[];gap=450;revealed=false;$('st').textContent=`Stage ${stage+1} of 6: ${S[stage][0]}`;$('sx').textContent=(stage?`Stage ${stage} complete ❤️ `:'')+S[stage][1];cardAt=Date.now();show('story')}
+function start(){reset();if(!muted)song.play().catch(()=>{});card()}
+function resume(){if(state!=='story'||Date.now()-cardAt<500)return;state='run';show('')}
+function jump(){if(state!=='run'||m.j>=2)return;m.v=m.j?620:720;m.j++}
+$('go').onclick=start;
+$('replay').onclick=()=>{const n=stage,c=checkpoint;reset();stage=n;score=START[n];cookies=c;
+msg=`Stage ${n+1}: ${S[n][0]}`;msgT=3;state='run';show('');if(!muted)song.play().catch(()=>{})};
+$('again').onclick=start;
+$('read').onclick=()=>{show('end');$('end').scrollTop=0};
+$('close').onclick=()=>{state='done';show('final');$('final').scrollTop=0};
+$('cont').onclick=resume;
+$('music').onclick=e=>{muted=!muted;muted?song.pause():song.play().catch(()=>{});e.target.textContent='Music: '+(muted?'off':'on');e.target.blur()};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();jump()});
+addEventListener('keydown',e=>{if(e.code==='Space'||e.code==='ArrowUp'){if(state==='run'){e.preventDefault();if(!e.repeat)jump()}else if(state==='story'){e.preventDefault();if(!e.repeat)resume()}}});
+
+function crash(){state='crash';endAt=T;best=Math.max(best,score|0);
+$('rs').textContent=`Stage ${stage+1} of 6: ${S[stage][0]}`;
+for(let i=0;i<14;i++)items.push({type:'burst',x:130,y:G-m.y-40,vx:(R()-.5)*300,vy:-100-R()*300});
+timers.push(setTimeout(()=>show('oops'),1400))}
+function finale(){state='finale';endAt=T;score=GOAL;best=GOAL;obs=[];items=[];msgT=0;show('');
+[[4,'YOU MADE IT, MY LITTLE MAKDU!','You crossed every obstacle, collected every cookie and completed our little adventure.'],
+[9.5,'BUT THERE WAS ONE THING WAITING FOR YOU AT THE END...',''],
+[16,'CONGRATULATIONS, MAKDU! YOU COMPLETED OUR LITTLE LOVE STORY.',''],
+[22,'','Thank you for playing this little game, for helping my monkey and for restarting whenever it needed another chance.'],
+[30,'','Every stage had a memory. Every cookie was a little reward. And every obstacle was just another reason to remind you how much you mean to me.']
+].forEach(([t,h,p])=>timers.push(setTimeout(()=>$('cap').innerHTML=`<div><b>${h}</b>${p}</div>`,t*1000)));
+timers.push(setTimeout(()=>{$('cap').innerHTML='';show('end');$('end').scrollTop=0},39000))}
+function castle(t){const g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,'#1a0412');g.addColorStop(1,'#7a1030');box(0,0,W,H,g);box(0,G,W,H-G,'#2a0614');
+for(let i=0;i<30;i++){x.save();x.shadowColor=x.fillStyle='#ffd27a';x.shadowBlur=12;E((i*97)%W,(i*53+Math.sin(T+i)*8)%G,2,2,'#ffd27a');x.restore()}
+const cx=W*.62,z=Math.min(1.15,(G-120)/250);
+x.fillStyle='#8b4a3a';x.beginPath();x.moveTo(cx-35*z,G);x.lineTo(cx+35*z,G);x.lineTo(cx+110,H);x.lineTo(cx-200,H);x.fill();
+x.save();x.translate(cx,G);x.scale(z,z);
+box(-120,-140,240,140,'#4a0a22');
+[-135,135,-70,70].forEach((a,i)=>{const h=i<2?190:165;box(a-25,-h,50,h,'#5e0f2b');x.fillStyle='#b3123f';x.beginPath();x.moveTo(a-34,-h);x.lineTo(a,-h-55);x.lineTo(a+34,-h);x.fill();box(a-7,-h+25,14,24,'#ffd27a')});
+const open=Math.max(0,Math.min(1,(t-11)/3.5));
+x.beginPath();x.moveTo(-45,0);x.lineTo(-45,-75);x.arc(0,-75,45,Math.PI,0);x.lineTo(45,0);x.closePath();x.fillStyle='#ffcf8a';x.fill();x.save();x.clip();
+heart(0,-62,(32+Math.sin(T*3)*2)*open,'#d90f45');
+[-1,1].forEach(d=>{const w=45*(1-open*.92);box(d<0?-45:45-w,-125,w,125,'#3a1208')});x.restore();
+x.shadowColor='#ff2e5f';x.shadowBlur=30;heart(0,-160,28+Math.sin(T*2.5)*2,'#ff2e5f');x.restore();
+const end=Math.max(70,cx-185*z);
+if(t<15.5){const p=Math.min(1,t/3.5);monkey(60+(end-60)*p,G,1,p<1?'run':'idle',p<1?T:t<6?.5:T)}
+else{x.save();x.shadowColor='#ff2e5f';x.shadowBlur=25;heart(end,G-8,30,'#c11743');x.restore();monkey(end,G-14,1.1,'sit',T)}}
+
+function E(a,b,rx,ry,c,line){x.beginPath();x.ellipse(a,b,rx,ry,0,0,7);x.fillStyle=c;x.fill();if(line){x.strokeStyle=line;x.lineWidth=1.5;x.stroke()}}
+function box(a,b,w,h,c){x.fillStyle=c;x.fillRect(a,b,w,h)}
+function txt(t,a,b,s,al='center',c='#fbe4da'){x.font=s+'px Georgia,serif';x.textAlign=al;x.textBaseline='middle';x.fillStyle=c;x.fillText(t,a,b)}
+function heart(a,b,s,c='#e8305c'){x.beginPath();x.moveTo(a,b+s);x.bezierCurveTo(a-s*2,b-s*.3,a-s*.7,b-s*1.5,a,b-s*.4);x.bezierCurveTo(a+s*.7,b-s*1.5,a+s*2,b-s*.3,a,b+s);x.fillStyle=c;x.fill()}
+function cookie(a,b,r,bite){x.save();x.shadowColor='#ffbf69';x.shadowBlur=12;E(a,b,r,r,'#d99a52');x.restore();
+[[-.4,-.3],[.3,.1],[-.2,.45],[.25,-.45]].forEach(p=>E(a+p[0]*r,b+p[1]*r,r*.16,r*.16,'#4a2313'));
+if(bite){E(a+r*.85,b-r*.6,r*.4,r*.4,'#fbf8f6');E(a+r*.95,b-r*.1,r*.25,r*.25,'#fbf8f6')}}
+
+// Pure white, tailless monkey. (a,b) is the point between its feet.
+function monkey(a,b,s,pose,t){x.save();x.translate(a,b);x.scale(s,s);
+if(pose==='fall'){x.translate(0,-20);x.rotate(Math.min(1.45,t*4));x.translate(0,20)}
+const run=pose==='run'?Math.sin(t*14):0,air=pose==='jump',W1='#fff',O='#b9a6b4',bob=pose==='idle'?Math.sin(t*3)*2:Math.abs(run)*-2,squash=pose==='land'?.9:1;
+x.scale(2-squash,squash);
+const foot=pose==='sit'?21:11;E(-foot+run*9,-5-(air?9:Math.max(0,run)*6),10,6,W1,O);E(foot-run*9,-5-(air?5:Math.max(0,-run)*6),10,6,W1,O);
+x.translate(0,bob);
+E(-18,air?-44:-28+run*5,6,11,W1,O);
+E(0,-27,19,20,W1,O);E(0,-24,11,12,'#fdf3f4');
+[-26,26].forEach(i=>{E(i,-66,10,11,W1,O);E(i,-66,5,6,'#f3b7bd')});
+E(0,-65,27,25,W1,O);
+[[-8,-89],[0,-92],[8,-89]].forEach(p=>E(p[0],p[1],6,7,W1));
+E(-9,-65,11,13,'#ffe6df');E(9,-65,11,13,'#ffe6df');E(0,-54,15,11,'#ffe6df');
+const shut=pose==='fall'||Math.sin(t*1.7)>.985;
+[-9,9].forEach(i=>{if(shut){box(i-5,-66,10,2,'#2a1420')}else{E(i,-66,5.5,7,'#2a1420');E(i+2,-69,2,2,W1)}});
+E(-18,-55,4,3,'#ff9fb0');E(18,-55,4,3,'#ff9fb0');E(0,-57,2.5,2,'#8a4a58');
+const chew=Math.sin(t*2.2)>.6;
+E(0,-50,4,pose==='fall'||air?4:chew?2+Math.abs(Math.sin(t*20))*2:1.5,'#8a2a44');
+box(-17,-45,34,8,'#c11743');box(-17,-42,7,17,'#a51038');heart(7,-36,5,'#ff4d6d');
+if(pose!=='fall'){const hx=chew?11:25,hy=chew?-43:-29;E((hx+12)/2,(hy-30)/2,9,7,W1,O);cookie(hx+3,hy-4,9,true);E(hx-3,hy+2,6,5,W1,O)}
+x.restore()}
+
+function scenery(){const s=S[stage],g=x.createLinearGradient(0,0,0,G);g.addColorStop(0,s[2]);g.addColorStop(1,s[3]);box(0,0,W,H,g);
+for(let i=0;i<40;i++)E((i*137)%W,(i*71)%(G*.6),1.2,1.2,`rgba(255,230,210,${.4+.4*Math.sin(T*2+i)})`);
+E(W*.8,H*.18,28,28,'#f2c1ae');
+for(let i=-1;i<W/200+2;i++)E(i*200-(score*3)%200,G+20,160,90+(i&1)*30,s[4]);
+const off=(score*9)%260;
+for(let i=0;i<W/260+2;i++){const a=i*260-off+80,t=s[6];
+if(t==='garden'){box(a,G-80,4,80,'#1f3a2a');[[0,-85],[-14,-60],[16,-45]].forEach(p=>{E(a+p[0],G+p[1],11,11,'#b3123f');E(a+p[0],G+p[1],5,5,'#e8658a')})}
+if(t==='temple'){box(a-45,G-85,90,85,'#8a4a24');box(a-55,G-92,110,9,'#d9a441');E(a,G-92,30,34,'#e8b64c');box(a-30,G-92,60,9,'#d9a441');box(a-1,G-142,3,18,'#ffd98a');box(a-10,G-40,20,40,'#ffd98a');E(a+120,G-8,9,5,'#b5652f');E(a+120,G-17,3,6,'#ffd45e')}
+if(t==='party'){[['#c11743',0],['#c98b7a',40],['#6b2d8a',75]].forEach(([c,d],n)=>{const y=G-150+Math.sin(T*2+n+i)*9;E(a+d,y,15,19,c);box(a+d,y+19,1,55,'#c98b7a')});for(let n=0;n<8;n++){x.fillStyle=n%2?'#e8b64c':'#c11743';x.beginPath();x.moveTo(a+n*33-30,50);x.lineTo(a+n*33-6,50);x.lineTo(a+n*33-18,74);x.fill()}}
+if(t==='street'){box(a-55,G-140,110,140,'#2a0d2c');box(a-62,G-95,124,14,i%2?'#b3123f':'#c98b7a');for(let n=0;n<6;n++)box(a-42+n%3*32,G-130+(n/3|0)*65,20,24,'#ffc978')}
+if(t==='cafe'){box(a-50,G-130,100,95,'#2b0b10');box(a-43,G-123,86,81,'#e9a866');box(a-2,G-123,4,81,'#2b0b10');txt('café',a,G-145,20);box(a+75,G-36,50,5,'#c98b7a');box(a+98,G-32,4,32,'#c98b7a');txt('☕',a+100,G-48,20)}
+if(t==='dream'){heart(a,G-150+Math.sin(T+i)*15,14,'#a8326a');x.save();x.translate(a+110,G-90+Math.sin(T*1.5+i)*12);x.rotate(.15);box(-24,-17,48,34,'#f6dccd');txt(['stay','smile','us'][i%3],0,0,14,'center','#7a1b3d');x.restore()}}
+box(0,G,W,H-G,s[5]);box(0,G,W,4,'#c98b7a');
+for(let a=-(score*16%60);a<W;a+=60)heart(a,G+28,4,'#7a1b3d')}
+
+function obstacle(o){const a=o.x,w=o.w,h=o.h,y=G-h;
+if(o.type==='rock'){E(a+w/2,G-h/2,w/2,h/2,'#8d7286','#f2c1ae')}
+else if(o.type==='bush'){[.2,.5,.8].forEach((p,i)=>E(a+w*p,G-h*(i===1?.6:.4),w*.28,h*.4,'#2f6a4a','#9fd0a8'));E(a+w/2,y+h*.35,4,4,'#ff4d6d')}
+else if(o.type==='crumbs'){cookie(a+12,G-12,12);cookie(a+w-12,G-12,12);cookie(a+w/2,G-h+13,13,true)}
+else{const gift=o.type==='gift';box(a,y,w,h,gift?'#c11743':'#8b5230');x.strokeStyle='#f2c1ae';x.lineWidth=2;x.strokeRect(a,y,w,h);
+if(gift){box(a+w/2-4,y,8,h,'#e8b64c');heart(a+w/2,y-5,7,'#e8b64c')}else{x.beginPath();x.moveTo(a,y);x.lineTo(a+w,G);x.moveTo(a+w,y);x.lineTo(a,G);x.stroke()}}}
+
+function update(dt){const s=S[stage],speed=270+stage*18;
+score=Math.min(GOAL,score+dt*22);if(score>=GOAL)return finale();
+m.v-=1900*dt;m.y+=m.v*dt;m.land-=dt;if(m.y<=0){if(m.v<-300)m.land=.1;m.y=0;m.v=0;m.j=0}
+gap-=speed*dt;gapI-=speed*dt;
+if(gap<=0){const type=s[7][R()*s[7].length|0];obs.push({type,x:W+20,w:type==='bush'||type==='crumbs'?54:38,h:30+R()*16});gap=speed*(1.05+R()*.6)}
+if(gapI<=0){const list=s[8];items.push({type:R()<.6?'cookie':list[R()*list.length|0],x:W+20,up:30+R()*130});gapI=150+R()*150}
+obs.forEach(o=>o.x-=speed*dt);
+items.forEach(i=>{i.x-=speed*dt;if(Math.hypot(i.x-130,G-i.up-(G-m.y-45))<45){i.got=1;if(i.type==='cookie'){cookies++;score+=5}else score+=10;if(i.type==='memory'){msg=S[stage][9];msgT=4}}});
+score=Math.min(GOAL,score);if(score>=GOAL)return finale();
+items=items.filter(i=>!i.got&&i.x>-30);obs=obs.filter(o=>o.x>-80);
+if(obs.some(o=>o.x<146&&o.x+o.w>116&&m.y<o.h-7))return crash();
+if(score>=START[stage+1]){stage++;return card()}
+if(!revealed&&score>(START[stage]+START[stage+1])/2){revealed=true;items.push({type:'memory',x:W+20,up:55});msg='Memory unlocked: '+s[9];msgT=4}}
+
+let last=0;
+function frame(now){const dt=Math.min(.033,(now-last)/1000||0);last=now;T+=dt;
+if(state==='run'){msgT-=dt;update(dt)}
+const fin=state==='finale'||state==='done';
+if(fin)castle(state==='done'?60:T-endAt);else scenery();
+if(state==='start'){const s=Math.min(1.5,H/340);monkey(W/2,Math.min(G,H*.5),s,'idle',T)}
+else if(!fin){obs.forEach(obstacle);
+items.forEach(i=>{if(i.type==='burst'){i.x+=i.vx*dt;i.y+=i.vy*dt;i.vy+=220*dt;heart(i.x,i.y,6);return}
+const y=G-i.up;if(i.type==='cookie')cookie(i.x,y,12);else if(i.type==='memory')heart(i.x,y,17,'#ff4d6d');else txt(ICON[i.type],i.x,y,28)});
+const t=state==='crash'?T-endAt:T;
+if(state==='crash'){
+const f=Math.max(0,t-.4); // short freeze before the fall
+box(0,0,W,H,`rgba(10,2,10,${Math.min(.55,f*.5)})`);monkey(130,G-m.y*Math.max(0,1-f*2),1,'fall',f);cookie(155+f*90,G-m.y-40-260*f+240*f*f,11,true)}
+else monkey(130,G-m.y,1,m.y>0?'jump':m.land>0?'land':'run',t);
+txt(`Score ${fmt(score)} / 5,000`,14,24,20,'left');txt(`Cookies ${cookies}`,14,48,16,'left');
+txt(`High ${fmt(Math.max(best,score))}`,W-14,24,16,'right');txt(`Stage ${stage+1} of 6`,W-14,46,16,'right');
+box(14,62,W-28,7,'#ffffff33');box(14,62,(W-28)*score/GOAL,7,'#e8305c');START.slice(1,6).forEach(v=>box(14+(W-28)*v/GOAL,60,2,11,'#f2c1ae'));
+if(msgT>0&&state==='run'){x.font='16px Georgia';const words=msg.split(' ');let l='',y=96;words.forEach(w=>{if(x.measureText(l+w).width>W-60){txt(l,W/2,y,16);l='';y+=22}l+=w+' '});txt(l,W/2,y,16)}}
+parts.forEach(p=>{p.y=(p.y+p.v*dt*(fin?1.6:1))%1;const a=p.x*W+Math.sin(T+p.s)*20,b=p.y*H;
+if(p.t===0)heart(a,b,p.s,'#e8305c99');else if(p.t===1)E(a,b,p.s*1.5,p.s*.8,'#b3123f99');else E(a,b,1.5,1.5,'#ffd9a0')});
+requestAnimationFrame(frame)}
+reset();requestAnimationFrame(frame);
+</script>
+</body>
+</html>
